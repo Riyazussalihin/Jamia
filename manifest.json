@@ -1,0 +1,27 @@
+{
+  "name": "جامعہ ریاض الصالحین و الصالحات",
+  "short_name": "جامعہ ایپ",
+  "description": "Jamia Riyaz-us-Saliheen Management System",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0d2b22",
+  "background_color": "#f6f8f7",
+  "lang": "ur",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

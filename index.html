@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d2b22" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="جامعہ ایپ" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <title>جامعہ ریاض الصالحین و الصالحات</title>
+    <style>
+      :root {
+        --bg: #f6f8f7;
+        --primary: #0d2b22;
+        --gold: #a8823b;
+        --text: #11201b;
+        --muted: #556962;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .shell {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        text-align: center;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: #ffffff;
+        border: 1px solid #dfe6e2;
+        border-radius: 20px;
+        padding: 32px 24px;
+        box-shadow: 0 12px 32px rgba(13, 43, 34, 0.08);
+      }
+      .logo {
+        width: 84px;
+        height: 84px;
+        border-radius: 22px;
+        margin: 0 auto 16px;
+        display: block;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        color: var(--primary);
+        line-height: 1.5;
+      }
+      p {
+        margin: 0 0 24px;
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 14px 20px;
+        border-radius: 12px;
+        border: none;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #ffffff;
+      }
+      .btn-secondary {
+        margin-top: 10px;
+        background: #edf3f0;
+        color: var(--primary);
+        display: none;
+      }
+      .btn:hover { opacity: 0.92; }
+      .frame-wrap {
+        display: none;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--bg);
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .notice {
+        margin-top: 14px;
+        font-size: 12px;
+        color: #991b1b;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="launcher" class="shell">
+      <div class="card">
+        <img src="icon-192.png" alt="Jamia Logo" class="logo" />
+        <h1>جامعہ ریاض الصالحین و الصالحات</h1>
+        <p>مینجمنٹ سسٹم — تازہ ترین ورژن ہمیشہ خودکار طور پر کھلے گا۔</p>
+        <a id="openAppBtn" class="btn btn-primary" href="#" rel="noopener">ایپ کھولیں</a>
+        <button id="installBtn" class="btn btn-secondary" type="button">موبائل پر انسٹال کریں (Install App)</button>
+        <div id="configNotice" class="notice">
+          براہِ کرم <code>index.html</code> میں اپنا مکمل Apps Script <code>/exec</code> لنک درج کریں۔
+        </div>
+      </div>
+    </div>
+
+    <div id="frameWrap" class="frame-wrap">
+      <iframe id="appFrame" allow="clipboard-read; clipboard-write" title="Jamia Management System"></iframe>
+    </div>
+
+    <script>
+      // 1. یہاں اپنا مکمل Apps Script Web App (/exec) لنک پیسٹ کریں:
+      const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwGMAL0ZCRvexJZM2eZtEdQBwqwhFRXmaS4WVjAqT8RAAzrrqDvWhs6cV-fnlHUBsuo/exec";
+
+      // 2. اگر آپ ایپ کو اسی صفحے کے اندر iframe میں چلانا چاہتے ہیں تو true کریں
+      //    (اس کے لیے Code.gs کے doGet() میں .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL) ضروری ہے)
+      const USE_IFRAME = false;
+
+      const isConfigured =
+        WEB_APP_URL.startsWith("https://script.google.com/macros/s/") &&
+        !WEB_APP_URL.includes("PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE");
+
+      const openBtn = document.getElementById("openAppBtn");
+      const installBtn = document.getElementById("installBtn");
+      const configNotice = document.getElementById("configNotice");
+
+      if (!isConfigured) {
+        configNotice.style.display = "block";
+        openBtn.addEventListener("click", (e) => e.preventDefault());
+      } else {
+        openBtn.href = WEB_APP_URL;
+
+        const isStandalone =
+          window.matchMedia("(display-mode: standalone)").matches ||
+          window.navigator.standalone === true;
+
+        if (USE_IFRAME) {
+          document.getElementById("launcher").style.display = "none";
+          document.getElementById("frameWrap").style.display = "block";
+          document.getElementById("appFrame").src = WEB_APP_URL;
+        } else if (isStandalone) {
+          // جب موبائل میں انسٹال ایپ سے کھلے تو فوراً لائیو ایپ کھل جائے
+          window.location.replace(WEB_APP_URL);
+        }
+      }
+
+      // PWA Install Prompt
+      let deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.style.display = "inline-flex";
+      });
+
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.style.display = "none";
+      });
+
+      // Service Worker Registration
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
