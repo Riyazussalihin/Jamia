@@ -1,193 +1,124 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ur" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0d2b22" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="جامعہ ایپ" />
-    <link rel="manifest" href="manifest.json" />
-    <link rel="icon" type="image/png" href="icon-192.png" />
-    <link rel="apple-touch-icon" href="icon-192.png" />
-    <title>جامعہ ریاض الصالحین و الصالحات</title>
-    <style>
-      :root {
-        --bg: #f6f8f7;
-        --primary: #0d2b22;
-        --gold: #a8823b;
-        --text: #11201b;
-        --muted: #556962;
-      }
-      * { box-sizing: border-box; }
-      html, body {
-        margin: 0;
-        padding: 0;
-        height: 100%;
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        background: var(--bg);
-        color: var(--text);
-      }
-      .shell {
-        min-height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-        text-align: center;
-      }
-      .card {
-        width: 100%;
-        max-width: 420px;
-        background: #ffffff;
-        border: 1px solid #dfe6e2;
-        border-radius: 20px;
-        padding: 32px 24px;
-        box-shadow: 0 12px 32px rgba(13, 43, 34, 0.08);
-      }
-      .logo {
-        width: 84px;
-        height: 84px;
-        border-radius: 22px;
-        margin: 0 auto 16px;
-        display: block;
-      }
-      h1 {
-        margin: 0 0 8px;
-        font-size: 22px;
-        color: var(--primary);
-        line-height: 1.5;
-      }
-      p {
-        margin: 0 0 24px;
-        font-size: 14px;
-        color: var(--muted);
-        line-height: 1.7;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        padding: 14px 20px;
-        border-radius: 12px;
-        border: none;
-        font-size: 16px;
-        font-weight: 600;
-        cursor: pointer;
-        text-decoration: none;
-        transition: opacity 0.2s ease;
-      }
-      .btn-primary {
-        background: var(--primary);
-        color: #ffffff;
-      }
-      .btn-secondary {
-        margin-top: 10px;
-        background: #edf3f0;
-        color: var(--primary);
-        display: none;
-      }
-      .btn:hover { opacity: 0.92; }
-      .frame-wrap {
-        display: none;
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        background: var(--bg);
-      }
-      iframe {
-        width: 100%;
-        height: 100%;
-        border: 0;
-      }
-      .notice {
-        margin-top: 14px;
-        font-size: 12px;
-        color: #991b1b;
-        display: none;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="launcher" class="shell">
-      <div class="card">
-        <img src="icon-192.png" alt="Jamia Logo" class="logo" />
-        <h1>جامعہ ریاض الصالحین و الصالحات</h1>
-        <p>مینجمنٹ سسٹم — تازہ ترین ورژن ہمیشہ خودکار طور پر کھلے گا۔</p>
-        <a id="openAppBtn" class="btn btn-primary" href="#" rel="noopener">ایپ کھولیں</a>
-        <button id="installBtn" class="btn btn-secondary" type="button">موبائل پر انسٹال کریں (Install App)</button>
-        <div id="configNotice" class="notice">
-          براہِ کرم <code>index.html</code> میں اپنا مکمل Apps Script <code>/exec</code> لنک درج کریں۔
-        </div>
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#702D3A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Jamia TEST" />
+  <link rel="manifest" href="./manifest.json?v=2.0.2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=2.0.2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png?v=2.0.2" />
+  <title>Jamia Management System (TEST PWA)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; width:100%; height:100%; background:#F8F4ED; color:#2A161B; font-family:system-ui,sans-serif; overflow:hidden; }
+    #appFrame { width:100%; height:100dvh; border:0; display:none; background:#F8F4ED; }
+    #setupView {
+      width:100%; height:100dvh; display:flex; align-items:center; justify-content:center; padding:20px;
+      background: linear-gradient(145deg, #4B202B 0%, #702D3A 58%, #3B1720 100%);
+    }
+    .setup-card {
+      width:100%; max-width:440px; background:#FFFFFF; border:1px solid #C5A15B; border-top:5px solid #C5A15B;
+      border-radius:18px; padding:28px 22px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.3);
+    }
+    .setup-card img { width:76px; height:76px; border-radius:18px; margin-bottom:12px; }
+    .badge { display:inline-block; padding:4px 12px; border-radius:999px; background:#F3EADB; color:#7A5E25; font-size:12px; margin-bottom:8px; border:1px solid rgba(197,161,91,0.4); }
+    .setup-card h1 { margin:0 0 8px; font-size:21px; color:#702D3A; }
+    .setup-card p { margin:0; font-size:14px; color:#6E545A; line-height:1.6; }
+    .setup-err { color:#B91C1C !important; font-weight:600; margin-top:10px !important; }
+    #updateBanner {
+      position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); z-index:9999;
+      display:none; align-items:center; justify-content:space-between; gap:10px;
+      background:#4B202B; color:#F8F4ED; border:1.5px solid #C5A15B; border-radius:12px;
+      padding:10px 14px; box-shadow:0 10px 26px rgba(0,0,0,0.3); font-size:14px;
+    }
+    #updateBtn {
+      min-height:40px; padding:6px 14px; border-radius:8px; border:1px solid #C5A15B;
+      background:#C5A15B; color:#2A161B; font-weight:700; cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="setupView">
+    <div class="setup-card">
+      <img src="./icons/icon-192.png?v=2.0.2" alt="Jamia TEST Logo" />
+      <div class="badge">TEST PWA WRAPPER v2.0.2</div>
+      <h1>جامعہ ریاض الصالحین و الصالحات</h1>
+      <p id="setupMsg">براہ کرم <code>config.js</code> میں صرف اپنا نجی <strong>TEST Web App URL</strong> درج کریں۔</p>
+      <p id="setupErr" class="setup-err"></p>
     </div>
+  </div>
 
-    <div id="frameWrap" class="frame-wrap">
-      <iframe id="appFrame" allow="clipboard-read; clipboard-write" title="Jamia Management System"></iframe>
-    </div>
+  <iframe id="appFrame" title="Jamia Management System TEST" allow="clipboard-write; fullscreen"></iframe>
 
-    <script>
-      // 1. یہاں اپنا مکمل Apps Script Web App (/exec) لنک پیسٹ کریں:
-      const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwGMAL0ZCRvexJZM2eZtEdQBwqwhFRXmaS4WVjAqT8RAAzrrqDvWhs6cV-fnlHUBsuo/exec";
+  <div id="updateBanner" role="status" aria-live="polite">
+    <span>نیا ورژن دستیاب ہے / Update available</span>
+    <button type="button" id="updateBtn">اپ ڈیٹ / Reload</button>
+  </div>
 
-      // 2. اگر آپ ایپ کو اسی صفحے کے اندر iframe میں چلانا چاہتے ہیں تو true کریں
-      //    (اس کے لیے Code.gs کے doGet() میں .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL) ضروری ہے)
-      const USE_IFRAME = false;
+  <script src="./config.js?v=2.0.2"></script>
+  <script>
+    (function () {
+      var cfg = window.JAMIA_PWA_CONFIG || {};
+      var url = String(cfg.GAS_TEST_WEBAPP_URL || '').trim();
+      var setupView = document.getElementById('setupView');
+      var setupErr = document.getElementById('setupErr');
+      var frame = document.getElementById('appFrame');
 
-      const isConfigured =
-        WEB_APP_URL.startsWith("https://script.google.com/macros/s/") &&
-        !WEB_APP_URL.includes("PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE");
-
-      const openBtn = document.getElementById("openAppBtn");
-      const installBtn = document.getElementById("installBtn");
-      const configNotice = document.getElementById("configNotice");
-
-      if (!isConfigured) {
-        configNotice.style.display = "block";
-        openBtn.addEventListener("click", (e) => e.preventDefault());
-      } else {
-        openBtn.href = WEB_APP_URL;
-
-        const isStandalone =
-          window.matchMedia("(display-mode: standalone)").matches ||
-          window.navigator.standalone === true;
-
-        if (USE_IFRAME) {
-          document.getElementById("launcher").style.display = "none";
-          document.getElementById("frameWrap").style.display = "block";
-          document.getElementById("appFrame").src = WEB_APP_URL;
-        } else if (isStandalone) {
-          // جب موبائل میں انسٹال ایپ سے کھلے تو فوراً لائیو ایپ کھل جائے
-          window.location.replace(WEB_APP_URL);
-        }
+      // Safety guard: NEVER allow Production Web App URL in TEST wrapper
+      if (url && cfg.BLOCKED_PROD_MARKER && url.indexOf(cfg.BLOCKED_PROD_MARKER) !== -1) {
+        setupErr.textContent = 'BLOCKED: Production URL is not allowed in the TEST PWA Wrapper.';
+      } else if (url && /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(url)) {
+        frame.src = url;
+        frame.style.display = 'block';
+        setupView.style.display = 'none';
       }
 
-      // PWA Install Prompt
-      let deferredPrompt = null;
-      window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installBtn.style.display = "inline-flex";
-      });
+      // Register versioned Service Worker with Update Notification
+      var waitingWorker = null;
+      var banner = document.getElementById('updateBanner');
+      var updateBtn = document.getElementById('updateBtn');
 
-      installBtn.addEventListener("click", async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        installBtn.style.display = "none";
-      });
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js?v=2.0.2', { scope: './' })
+            .then(function (reg) {
+              if (reg.waiting) {
+                waitingWorker = reg.waiting;
+                banner.style.display = 'flex';
+              }
+              reg.addEventListener('updatefound', function () {
+                var nw = reg.installing;
+                if (!nw) return;
+                nw.addEventListener('statechange', function () {
+                  if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                    waitingWorker = nw;
+                    banner.style.display = 'flex';
+                  }
+                });
+              });
+            })
+            .catch(function () {});
+        });
 
-      // Service Worker Registration
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        var refreshed = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (refreshed) return;
+          refreshed = true;
+          window.location.reload();
         });
       }
-    </script>
-  </body>
+
+      updateBtn.addEventListener('click', function () {
+        if (waitingWorker) {
+          waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+        } else {
+          window.location.reload();
+        }
+      });
+    })();
+  </script>
+</body>
 </html>

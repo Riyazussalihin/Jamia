@@ -1,39 +1,61 @@
-const CACHE_NAME = 'jamia-pwa-shell-v1';
-const SHELL_ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+/* Jamia TEST PWA Service Worker — Versioned & Self-Updating */
+const CACHE_VERSION = 'jamia-test-v2.0.2-burgundy';
+const PRECACHE = [
+  './offline.html?v=2.0.2',
+  './manifest.json?v=2.0.2',
+  './icons/icon-192.png?v=2.0.2',
+  './icons/icon-512.png?v=2.0.2',
+  './icons/icon-maskable-512.png?v=2.0.2',
+  './icons/apple-touch-icon-180.png?v=2.0.2',
+  './icons/favicon-32.png?v=2.0.2'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS))
+    caches.open(CACHE_VERSION).then((cache) => cache.addAll(PRECACHE))
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      )
-    )
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-  // Only cache same-origin static shell files; always fetch Apps Script live
-  if (url.origin !== self.location.origin) {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  // Never cache external Google Apps Script responses in the wrapper SW
+  if (url.origin !== self.location.origin) return;
+
+  // Network-first for HTML & config.js so updates appear immediately
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/config.js')) {
+    event.respondWith(
+      fetch(req).catch(() => caches.match('./offline.html?v=2.0.2'))
+    );
     return;
   }
+
+  // Cache-first for versioned static icons & manifest
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    caches.match(req).then((cached) => cached || fetch(req).then((res) => {
+      if (res && res.status === 200) {
+        const clone = res.clone();
+        caches.open(CACHE_VERSION).then((c) => c.put(req, clone));
+      }
+      return res;
+    }))
   );
 });

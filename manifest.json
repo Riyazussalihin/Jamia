@@ -1,27 +1,31 @@
 {
-  "name": "جامعہ ریاض الصالحین و الصالحات",
-  "short_name": "جامعہ ایپ",
-  "description": "Jamia Riyaz-us-Saliheen Management System",
-  "start_url": "./",
+  "name": "Jamia Management System (TEST)",
+  "short_name": "Jamia TEST",
+  "description": "Jamia Riyaz-us-Saliheen wa Al-Salihat — Installable TEST PWA Wrapper",
+  "start_url": "./?v=2.0.2",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#0d2b22",
-  "background_color": "#f6f8f7",
-  "lang": "ur",
-  "dir": "rtl",
+  "background_color": "#F8F4ED",
+  "theme_color": "#702D3A",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icons/icon-192.png?v=2.0.2",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icons/icon-512.png?v=2.0.2",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png?v=2.0.2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

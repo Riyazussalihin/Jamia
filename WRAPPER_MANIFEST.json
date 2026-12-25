@@ -1,0 +1,73 @@
+{
+  "package": "Jamia_TEST_PWA_Wrapper_OfficialLogo_v2.0.2.zip",
+  "version": "2.0.2",
+  "change": "Corrected bottom ring spelling MAHARASHTAR -> MAHARASHTRA on official emblem; regenerated all 5 PNG icons; bumped cache/version to v2.0.2",
+  "status": "INCOMPLETE_TEST_LIVE_HTTPS_AND_ANDROID_PENDING",
+  "appsScriptSourceFilesModified": false,
+  "liveGithubModified": false,
+  "productionModified": false,
+  "deploymentPerformed": false,
+  "generatedAt": "2026-12-25T07:06:53.194625+00:00",
+  "files": [
+    {
+      "name": "ANDROID_INSTALL_AND_UPDATE_CHECKLIST.md",
+      "bytes": 948,
+      "sha256": "b3373d75cac2909d9e99a1d8fab2f7b598a1fe2c2368d4c5a5be9925b2c5dc74"
+    },
+    {
+      "name": "GITHUB_PAGES_SETUP_AND_BRANCHING.md",
+      "bytes": 1122,
+      "sha256": "e75ddd9a2efb1d71d0ee617b4a734901569fd57bcaef3aaa9a65a45d18ef2d62"
+    },
+    {
+      "name": "config.js",
+      "bytes": 433,
+      "sha256": "7345271b6e39301397e50eaf27edcc06c540b30a3ec5f671680dc3dfdcbeaf34"
+    },
+    {
+      "name": "icons/apple-touch-icon-180.png",
+      "bytes": 54748,
+      "sha256": "a97ea83e41b5554d51dcb29388c6999f3e3682f107fd02ddc1195dc8b7a01431"
+    },
+    {
+      "name": "icons/favicon-32.png",
+      "bytes": 2652,
+      "sha256": "07e02d808e279472e8d2a4a1695a27a49810e0520424473f09f32bd1b3c175ee"
+    },
+    {
+      "name": "icons/icon-192.png",
+      "bytes": 67905,
+      "sha256": "5180a97b94eb7f3225267ab131e7de2a5603b06e9a33185889088cd4b9461f5a"
+    },
+    {
+      "name": "icons/icon-512.png",
+      "bytes": 402232,
+      "sha256": "4a32fcec45ef5510c435d46058c675641a8b71b496d459d9ccb6527381472b71"
+    },
+    {
+      "name": "icons/icon-maskable-512.png",
+      "bytes": 288310,
+      "sha256": "bf158f8087265fadea82642214e5730c8d0fed1be174611c9d1e8011b9c3233a"
+    },
+    {
+      "name": "index.html",
+      "bytes": 5753,
+      "sha256": "3af1cc3d28b3f7f074bbf5981321171b55e19a1757fcc551151f104a9b6d0d00"
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 771,
+      "sha256": "531305ee685a1bca3e68fcc5870a175fadf7b4cdff2785ae30866505697a0620"
+    },
+    {
+      "name": "offline.html",
+      "bytes": 1416,
+      "sha256": "9a838ba051d5ad57e5ea6cb1902bb0e1792193058568c3a6964618973de6531d"
+    },
+    {
+      "name": "sw.js",
+      "bytes": 1823,
+      "sha256": "9a8af7d94805cdb761fec9471f77e3905c91fe27c0bbda3a07a009cfe4a90249"
+    }
+  ]
+}
