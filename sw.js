@@ -1,18 +1,18 @@
 /* Jamia TEST PWA Service Worker — Versioned & Self-Updating */
-const CACHE_VERSION = 'jamia-test-v2.0.2-burgundy';
+const CACHE_VERSION = 'jamia-pwa-v2.0.3-green';
 const PRECACHE = [
-  './offline.html?v=2.0.2',
-  './manifest.json?v=2.0.2',
-  './icons/icon-192.png?v=2.0.2',
-  './icons/icon-512.png?v=2.0.2',
-  './icons/icon-maskable-512.png?v=2.0.2',
-  './icons/apple-touch-icon-180.png?v=2.0.2',
-  './icons/favicon-32.png?v=2.0.2'
+  './offline.html?v=2.0.3',
+  './manifest.json?v=2.0.3',
+  './icons/icon-192.png?v=2.0.3',
+  './icons/icon-512.png?v=2.0.3',
+  './icons/icon-maskable-512.png?v=2.0.3',
+  './icons/apple-touch-icon-180.png?v=2.0.3',
+  './icons/favicon-32.png?v=2.0.3'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(PRECACHE))
+    caches.open(CACHE_VERSION).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting())
   );
 });
 
@@ -43,7 +43,7 @@ self.addEventListener('fetch', (event) => {
   // Network-first for HTML & config.js so updates appear immediately
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/config.js')) {
     event.respondWith(
-      fetch(req).catch(() => caches.match('./offline.html?v=2.0.2'))
+      fetch(req).catch(() => caches.match('./offline.html?v=2.0.3'))
     );
     return;
   }

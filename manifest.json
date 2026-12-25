@@ -2,27 +2,27 @@
   "name": "Jamia Management System (TEST)",
   "short_name": "Jamia TEST",
   "description": "Jamia Riyaz-us-Saliheen wa Al-Salihat — Installable TEST PWA Wrapper",
-  "start_url": "./?v=2.0.2",
+  "start_url": "./?v=2.0.3",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#F8F4ED",
-  "theme_color": "#702D3A",
+  "theme_color": "#0F5132",
   "icons": [
     {
-      "src": "./icons/icon-192.png?v=2.0.2",
+      "src": "./icons/icon-192.png?v=2.0.3",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-512.png?v=2.0.2",
+      "src": "./icons/icon-512.png?v=2.0.3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-maskable-512.png?v=2.0.2",
+      "src": "./icons/icon-maskable-512.png?v=2.0.3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
